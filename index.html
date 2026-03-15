@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ParkEase – Smart Parking Finder</title>
+  <meta name="description" content="Find and book public parking near you instantly with ParkEase."/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <!-- QR Code library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<!-- ============================================================ NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <i class="fa-solid fa-square-parking"></i>
+    <span>ParkEase</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')" class="nav-link active" id="navHome">Home</a></li>
+    <li><a href="#" onclick="showPage('userLogin')" class="nav-link" id="navUser">User Login</a></li>
+    <li><a href="#" onclick="showPage('ownerLogin')" class="nav-link" id="navOwner">Owner Registration</a></li>
+    <li><a href="#" onclick="showPage('contact')" class="nav-link" id="navContact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+</nav>
+
+<!-- ============================================================ HOME PAGE -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fa-solid fa-location-dot"></i> Smart Parking for Everyone</div>
+      <h1>Find &amp; Book Parking <span class="gradient-text">Instantly</span></h1>
+      <p>Discover available parking spots near you in real-time. No hassle, no circles — just park.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="showPage('userLogin')">
+          <i class="fa-solid fa-user"></i> Find Parking
+        </button>
+        <button class="btn-secondary" onclick="showPage('ownerLogin')">
+          <i class="fa-solid fa-building"></i> List Your Parking
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span>500+</span><label>Parking Areas</label></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span>12K+</span><label>Happy Users</label></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span>98%</span><label>Uptime</label></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card card1"><i class="fa-solid fa-car"></i> Slot A-12 Reserved</div>
+      <div class="floating-card card2"><i class="fa-solid fa-check-circle"></i> Payment Done ₹45</div>
+      <div class="floating-card card3"><i class="fa-solid fa-qrcode"></i> Scan to Enter</div>
+      <div class="parking-animation">
+        <div class="p-grid">
+          <div class="p-slot booked"></div><div class="p-slot booked"></div>
+          <div class="p-slot free"></div><div class="p-slot booked"></div>
+          <div class="p-slot free"></div><div class="p-slot free"></div>
+          <div class="p-slot booked"></div><div class="p-slot free"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="section-header">
+      <h2>Why Choose <span class="gradient-text">ParkEase?</span></h2>
+      <p>Everything you need to park smarter</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="--c:#6c63ff"><i class="fa-solid fa-map-location-dot"></i></div>
+        <h3>Live Map View</h3>
+        <p>See all nearby parking spots on an interactive map with real-time availability.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="--c:#ff6584"><i class="fa-solid fa-ticket"></i></div>
+        <h3>Seat-Style Booking</h3>
+        <p>Choose your exact slot visually, just like booking a movie seat.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="--c:#43c6ac"><i class="fa-solid fa-mobile-screen-button"></i></div>
+        <h3>UPI Payments</h3>
+        <p>Pay via GPay, PhonePe, BHIM or UPI ID in seconds.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="--c:#f7971e"><i class="fa-solid fa-qrcode"></i></div>
+        <h3>QR Entry &amp; Exit</h3>
+        <p>Get a QR code for seamless entry and exit at the parking gate.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="--c:#11998e"><i class="fa-solid fa-clock"></i></div>
+        <h3>Overstay Alerts</h3>
+        <p>Stay informed — overstay is auto-detected and extra charges are shown.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="--c:#ee0979"><i class="fa-solid fa-history"></i></div>
+        <h3>Booking History</h3>
+        <p>Access all your past bookings, receipts and QR codes anytime.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============================================================ USER LOGIN -->
+<section class="page" id="page-userLogin">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-icon"><i class="fa-solid fa-user-circle"></i></div>
+        <h2>Welcome Back</h2>
+        <p>Sign in to find &amp; book parking near you</p>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuthTab('login','user')">Sign In</button>
+        <button class="auth-tab" onclick="switchAuthTab('register','user')">Register</button>
+      </div>
+      <!-- Login form -->
+      <form class="auth-form" id="userLoginForm" onsubmit="userLogin(event)">
+        <div class="form-group">
+          <label><i class="fa-solid fa-envelope"></i> Email</label>
+          <input type="email" id="ulEmail" placeholder="you@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" id="ulPassword" placeholder="••••••••" required/>
+        </div>
+        <button type="submit" class="btn-primary full-width">Sign In <i class="fa-solid fa-arrow-right"></i></button>
+        <div id="userLoginError" class="form-error"></div>
+      </form>
+      <!-- Register form -->
+      <form class="auth-form hidden" id="userRegisterForm" onsubmit="userRegister(event)">
+        <div class="form-group">
+          <label><i class="fa-solid fa-user"></i> Full Name</label>
+          <input type="text" id="urName" placeholder="Your Name" required/>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-envelope"></i> Email</label>
+          <input type="email" id="urEmail" placeholder="you@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-phone"></i> Mobile</label>
+          <input type="tel" id="urPhone" placeholder="+91 XXXXX XXXXX" required/>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" id="urPassword" placeholder="Create password" required/>
+        </div>
+        <button type="submit" class="btn-primary full-width">Create Account <i class="fa-solid fa-arrow-right"></i></button>
+        <div id="userRegisterError" class="form-error"></div>
+      </form>
+    </div>
+    <div class="auth-visual">
+      <div class="auth-visual-inner">
+        <i class="fa-solid fa-car-side giant-icon"></i>
+        <h3>Park Smarter Today</h3>
+        <p>Join thousands of drivers using ParkEase to find spots instantly</p>
+        <ul class="benefit-list">
+          <li><i class="fa-solid fa-check"></i> Real-time availability</li>
+          <li><i class="fa-solid fa-check"></i> Instant slot booking</li>
+          <li><i class="fa-solid fa-check"></i> Safe UPI payments</li>
+          <li><i class="fa-solid fa-check"></i> QR code parking pass</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ USER DASHBOARD -->
+<section class="page" id="page-userDashboard">
+  <div class="dashboard-header">
+    <div class="dash-welcome">
+      <h2>Hello, <span id="dashUserName">User</span>! 👋</h2>
+      <p>Where do you want to park today?</p>
+    </div>
+    <div class="dash-actions">
+      <button class="btn-ghost" onclick="showBookingHistory()"><i class="fa-solid fa-history"></i> Booking History</button>
+      <button class="btn-ghost" onclick="userLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </div>
+
+  <!-- Location Search -->
+  <div class="location-search-section">
+    <div class="search-card">
+      <div class="rapido-style">
+        <div class="rapido-icon"><i class="fa-solid fa-square-parking"></i></div>
+        <div class="rapido-text">
+          <h3>Find Parking Near You</h3>
+          <p>Enter your location to discover available spots</p>
+        </div>
+      </div>
+      <div class="location-inputs">
+        <div class="loc-input-group">
+          <div class="loc-dot green"></div>
+          <div class="loc-input-wrap">
+            <input type="text" id="searchLocation" placeholder="Enter your location or use GPS..." oninput="searchPlacesAutocomplete(this.value)"/>
+            <button class="gps-btn" onclick="useMyLocation()"><i class="fa-solid fa-location-crosshairs"></i></button>
+          </div>
+        </div>
+        <div id="autocompleteDropdown" class="autocomplete-dropdown hidden"></div>
+        <button class="btn-primary search-btn" onclick="searchParking()">
+          <i class="fa-solid fa-magnifying-glass"></i> Search Parking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map -->
+  <div class="map-section" id="mapSection" style="display:none">
+    <div class="map-header">
+      <h3><i class="fa-solid fa-map-location-dot"></i> Nearby Parking Areas</h3>
+      <span id="mapLocationLabel" class="location-label"></span>
+    </div>
+    <div id="googleMap" class="map-container"></div>
+    <!-- Parking Boxes -->
+    <div class="parking-results" id="parkingResults"></div>
+  </div>
+</section>
+
+<!-- ============================================================ PARKING DETAIL -->
+<section class="page" id="page-parkingDetail">
+  <div class="detail-header">
+    <button class="btn-back" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+    <div class="detail-title-wrap">
+      <h2 id="detailName">Parking Area Name</h2>
+      <span id="detailAddress" class="detail-address"></span>
+    </div>
+  </div>
+  <div class="detail-content">
+    <div class="detail-info-cards">
+      <div class="info-card"><i class="fa-solid fa-car" style="color:#6c63ff"></i><div><span id="detailTotal">0</span><label>Total Slots</label></div></div>
+      <div class="info-card"><i class="fa-solid fa-circle-check" style="color:#43c6ac"></i><div><span id="detailAvail">0</span><label>Available</label></div></div>
+      <div class="info-card"><i class="fa-solid fa-indian-rupee-sign" style="color:#f7971e"></i><div><span id="detailPrice">0</span>/hr<label>Per Hour</label></div></div>
+      <div class="info-card"><i class="fa-solid fa-clock" style="color:#ee0979"></i><div><span id="detailHours">24</span>hrs<label>Open</label></div></div>
+    </div>
+    <div class="slot-booking-section">
+      <div class="slot-legend">
+        <span class="legend-item"><span class="legend-box available"></span> Available</span>
+        <span class="legend-item"><span class="legend-box selected"></span> Selected</span>
+        <span class="legend-item"><span class="legend-box occupied"></span> Occupied</span>
+      </div>
+      <div class="slot-label-row">
+        <span>Row A</span><span>Row B</span><span>Row C</span>
+      </div>
+      <div class="slots-grid" id="slotsGrid"></div>
+      <div class="booking-summary" id="bookingSummary" style="display:none">
+        <div class="summary-row"><span>Selected Slot</span><strong id="selectedSlotName">-</strong></div>
+        <div class="summary-row"><span>Duration</span>
+          <div class="duration-selector">
+            <button onclick="changeDuration(-1)">-</button>
+            <span id="durationHours">1</span> hr
+            <button onclick="changeDuration(1)">+</button>
+          </div>
+        </div>
+        <div class="summary-row"><span>Rate</span><strong id="summaryRate">₹0/hr</strong></div>
+        <div class="summary-row total"><span>Total Amount</span><strong id="summaryTotal">₹0</strong></div>
+        <button class="btn-primary full-width proceed-btn" id="proceedBtn" onclick="proceedToPayment()" disabled>
+          <i class="fa-solid fa-lock"></i> Proceed to Payment
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PAYMENT PAGE -->
+<section class="page" id="page-payment">
+  <div class="payment-container">
+    <button class="btn-back" onclick="showPage('parkingDetail')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+    <h2 class="payment-title"><i class="fa-solid fa-shield-halved"></i> Secure Payment</h2>
+    <div class="payment-order-summary">
+      <div class="order-row"><span>Parking</span><strong id="payParkingName">-</strong></div>
+      <div class="order-row"><span>Slot</span><strong id="paySlot">-</strong></div>
+      <div class="order-row"><span>Duration</span><strong id="payDuration">-</strong></div>
+      <div class="order-row total-row"><span>Total</span><strong id="payTotal">₹0</strong></div>
+    </div>
+    <div class="payment-methods">
+      <h3>Choose Payment Method</h3>
+      <div class="upi-grid">
+        <button class="upi-btn" onclick="selectPayment(this,'gpay')">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Google_Pay_Logo.svg/512px-Google_Pay_Logo.svg.png" alt="GPay" class="upi-logo"/>
+          <span>Google Pay</span>
+        </button>
+        <button class="upi-btn" onclick="selectPayment(this,'phonepe')">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/PhonePe_Logo.svg/512px-PhonePe_Logo.svg.png" alt="PhonePe" class="upi-logo"/>
+          <span>PhonePe</span>
+        </button>
+        <button class="upi-btn" onclick="selectPayment(this,'bhim')">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/BHIM_SVG_Logo.svg/512px-BHIM_SVG_Logo.svg.png" alt="BHIM" class="upi-logo"/>
+          <span>BHIM UPI</span>
+        </button>
+        <button class="upi-btn" onclick="selectPayment(this,'upi')">
+          <i class="fa-solid fa-at" style="font-size:2rem;color:#6c63ff"></i>
+          <span>UPI ID</span>
+        </button>
+      </div>
+      <div id="upiIdInput" class="upi-id-input hidden">
+        <input type="text" placeholder="Enter UPI ID (e.g. user@upi)" id="upiIdField"/>
+      </div>
+      <button class="btn-primary full-width pay-btn" id="payNowBtn" onclick="demoPayment()" disabled>
+        <i class="fa-solid fa-bolt"></i> Pay Now
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ BOOKING CONFIRMED -->
+<section class="page" id="page-confirmed">
+  <div class="confirmed-container">
+    <div class="confirmed-card">
+      <div class="confirmed-anim">
+        <div class="check-circle"><i class="fa-solid fa-check"></i></div>
+      </div>
+      <h2>Booking Confirmed! 🎉</h2>
+      <p>Your parking slot is reserved. Show this QR at the entrance.</p>
+      <div class="qr-section">
+        <div id="qrCanvas"></div>
+        <div class="qr-label">Scan for Entry &amp; Exit</div>
+      </div>
+      <div class="booking-details-card">
+        <div class="bd-row"><i class="fa-solid fa-building"></i><span id="confParkingName">-</span></div>
+        <div class="bd-row"><i class="fa-solid fa-car"></i><span id="confSlot">Slot -</span></div>
+        <div class="bd-row"><i class="fa-solid fa-clock"></i><span id="confDuration">- hr</span></div>
+        <div class="bd-row"><i class="fa-solid fa-indian-rupee-sign"></i><span id="confTotal">₹0</span></div>
+        <div class="bd-row"><i class="fa-solid fa-calendar"></i><span id="confTime">-</span></div>
+      </div>
+
+      <!-- Overstay Demo -->
+      <div class="overstay-section" id="overstaySection">
+        <div class="overstay-card" id="overstayCard">
+          <div class="overstay-header">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <strong>Overstay Alert (Demo)</strong>
+          </div>
+          <p>You have exceeded your booked duration by <strong id="overstayMins">30</strong> minutes.</p>
+          <div class="overstay-charges">
+            <span>Extra Charges</span>
+            <strong id="extraCharges">₹0</strong>
+          </div>
+          <button class="btn-warn" onclick="simulateOverstay()"><i class="fa-solid fa-clock"></i> Simulate Overstay</button>
+        </div>
+      </div>
+
+      <div class="confirmed-actions">
+        <button class="btn-primary" onclick="showPage('userDashboard')"><i class="fa-solid fa-home"></i> Back to Home</button>
+        <button class="btn-ghost" onclick="showBookingHistory()"><i class="fa-solid fa-history"></i> View History</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ BOOKING HISTORY -->
+<section class="page" id="page-bookingHistory">
+  <div class="history-container">
+    <div class="history-header">
+      <button class="btn-back" onclick="showPage('userDashboard')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      <h2><i class="fa-solid fa-history"></i> Booking History</h2>
+    </div>
+    <div id="historyList" class="history-list"></div>
+  </div>
+</section>
+
+<!-- ============================================================ OWNER LOGIN/REGISTER -->
+<section class="page" id="page-ownerLogin">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-icon owner-icon"><i class="fa-solid fa-building"></i></div>
+        <h2>Owner Portal</h2>
+        <p>Register or sign in to manage your parking area</p>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuthTab('login','owner')">Sign In</button>
+        <button class="auth-tab" onclick="switchAuthTab('register','owner')">Register</button>
+      </div>
+      <!-- Owner Login -->
+      <form class="auth-form" id="ownerLoginForm" onsubmit="ownerLogin(event)">
+        <div class="form-group">
+          <label><i class="fa-solid fa-envelope"></i> Email</label>
+          <input type="email" id="olEmail" placeholder="owner@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" id="olPassword" placeholder="••••••••" required/>
+        </div>
+        <button type="submit" class="btn-primary full-width">Sign In <i class="fa-solid fa-arrow-right"></i></button>
+        <div id="ownerLoginError" class="form-error"></div>
+      </form>
+      <!-- Owner Register -->
+      <form class="auth-form hidden" id="ownerRegisterForm" onsubmit="ownerRegister(event)">
+        <div class="form-group">
+          <label><i class="fa-solid fa-user"></i> Owner Name</label>
+          <input type="text" id="orName" placeholder="Your Name" required/>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-envelope"></i> Email</label>
+          <input type="email" id="orEmail" placeholder="owner@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-phone"></i> Mobile</label>
+          <input type="tel" id="orPhone" placeholder="+91 XXXXX XXXXX" required/>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" id="orPassword" placeholder="Create password" required/>
+        </div>
+        <button type="submit" class="btn-primary full-width">Create Account <i class="fa-solid fa-arrow-right"></i></button>
+        <div id="ownerRegisterError" class="form-error"></div>
+      </form>
+    </div>
+    <div class="auth-visual owner-visual">
+      <div class="auth-visual-inner">
+        <i class="fa-solid fa-building-columns giant-icon"></i>
+        <h3>List Your Parking Space</h3>
+        <p>Start earning by listing your parking area on ParkEase</p>
+        <ul class="benefit-list">
+          <li><i class="fa-solid fa-check"></i> Easy slot management</li>
+          <li><i class="fa-solid fa-check"></i> Real-time bookings</li>
+          <li><i class="fa-solid fa-check"></i> Set your own price</li>
+          <li><i class="fa-solid fa-check"></i> Detailed analytics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ OWNER DASHBOARD -->
+<section class="page" id="page-ownerDashboard">
+  <div class="dashboard-header">
+    <div class="dash-welcome">
+      <h2>Owner Dashboard 🏢</h2>
+      <p>Manage your parking areas and bookings</p>
+    </div>
+    <div class="dash-actions">
+      <button class="btn-primary" onclick="showPage('addParking')"><i class="fa-solid fa-plus"></i> Add Parking Area</button>
+      <button class="btn-ghost" onclick="ownerLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="owner-stats">
+    <div class="ostat-card"><i class="fa-solid fa-square-parking" style="color:#6c63ff"></i><div><span id="oTotalAreas">0</span><label>Areas Listed</label></div></div>
+    <div class="ostat-card"><i class="fa-solid fa-car" style="color:#43c6ac"></i><div><span id="oTotalSlots">0</span><label>Total Slots</label></div></div>
+    <div class="ostat-card"><i class="fa-solid fa-circle-check" style="color:#f7971e"></i><div><span id="oAvailSlots">0</span><label>Available</label></div></div>
+    <div class="ostat-card"><i class="fa-solid fa-indian-rupee-sign" style="color:#ee0979"></i><div><span id="oRevenue">0</span><label>Revenue (₹)</label></div></div>
+  </div>
+
+  <!-- Areas list -->
+  <div class="owner-areas" id="ownerAreasList">
+    <div class="empty-state"><i class="fa-solid fa-square-parking"></i><p>No parking areas listed yet.<br/>Click "Add Parking Area" to get started.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ ADD PARKING PAGE -->
+<section class="page" id="page-addParking">
+  <div class="add-parking-container">
+    <button class="btn-back" onclick="showPage('ownerDashboard')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+    <h2><i class="fa-solid fa-plus-circle"></i> Register Parking Area</h2>
+    <form class="add-parking-form" id="addParkingForm" onsubmit="addParkingArea(event)">
+      <div class="form-section">
+        <h3><i class="fa-solid fa-location-dot"></i> Location Details</h3>
+        <div class="form-group">
+          <label>Parking Area Name</label>
+          <input type="text" id="apName" placeholder="e.g. City Centre Parking" required/>
+        </div>
+        <div class="form-group">
+          <label>Address / Location</label>
+          <div class="addr-input-wrap">
+            <input type="text" id="apAddress" placeholder="Search address on map..." oninput="ownerSearchPlaces(this.value)" required/>
+            <button type="button" class="gps-btn" onclick="ownerUseLocation()"><i class="fa-solid fa-location-crosshairs"></i></button>
+          </div>
+          <div id="ownerAutocomplete" class="autocomplete-dropdown hidden"></div>
+        </div>
+        <div id="ownerMapContainer" class="map-container" style="height:300px;margin-top:1rem;"></div>
+      </div>
+      <div class="form-section">
+        <h3><i class="fa-solid fa-sliders"></i> Parking Configuration</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Total Slots</label>
+            <input type="number" id="apSlots" placeholder="e.g. 50" min="1" max="200" required/>
+          </div>
+          <div class="form-group">
+            <label>Hourly Price (₹)</label>
+            <input type="number" id="apPrice" placeholder="e.g. 30" min="5" max="500" required/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Opening Time</label>
+            <input type="time" id="apOpen" value="06:00" required/>
+          </div>
+          <div class="form-group">
+            <label>Closing Time</label>
+            <input type="time" id="apClose" value="22:00" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Parking Type</label>
+          <select id="apType">
+            <option value="Open">Open Air</option>
+            <option value="Covered">Covered</option>
+            <option value="Multi-Level">Multi-Level</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary full-width">
+        <i class="fa-solid fa-square-plus"></i> Register Parking Area
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ============================================================ CONTACT PAGE -->
+<section class="page" id="page-contact">
+  <div class="contact-container">
+    <div class="section-header">
+      <h2>Get In <span class="gradient-text">Touch</span></h2>
+      <p>We'd love to hear from you</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item"><i class="fa-solid fa-location-dot"></i><div><strong>Address</strong><p>123 Tech Park, Bangalore, Karnataka 560001</p></div></div>
+        <div class="contact-item"><i class="fa-solid fa-envelope"></i><div><strong>Email</strong><p>support@parkease.in</p></div></div>
+        <div class="contact-item"><i class="fa-solid fa-phone"></i><div><strong>Phone</strong><p>+91 98765 43210</p></div></div>
+        <div class="contact-item"><i class="fa-solid fa-clock"></i><div><strong>Support Hours</strong><p>Mon–Sat: 9AM – 8PM IST</p></div></div>
+      </div>
+      <form class="contact-form" onsubmit="submitContact(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full Name" required/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="How can we help?" required/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="5" placeholder="Write your message..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TOAST / MODALS -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- Payment Success Modal -->
+<div id="paymentModal" class="modal-overlay hidden">
+  <div class="modal-card success-modal">
+    <div class="modal-anim">
+      <div class="check-circle"><i class="fa-solid fa-check"></i></div>
+    </div>
+    <h2>Payment Successful!</h2>
+    <p id="modalPayMsg">₹0 paid via GPay</p>
+    <div class="modal-confetti"></div>
+    <button class="btn-primary" onclick="closePaymentModal()">View Booking <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="app.js"></script>
+<script async defer
+  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBQ4Hk7yd1xKOHFdpmWyVVgAQmi9ejxcbc&libraries=places&callback=initMap">
+</script>
+</body>
+</html>
